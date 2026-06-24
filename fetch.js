@@ -1,22 +1,11 @@
 import { Promise } from "./promise"
 
-const OutputStreamWriter = Java.type("java.io.OutputStreamWriter")
-const GZIPInputStream = Java.type("java.util.zip.GZIPInputStream")
-const BufferedReader = Java.type("java.io.BufferedReader")
-const InputStreamReader = Java.type("java.io.InputStreamReader")
-const URLEncoder = Java.type("java.net.URLEncoder")
-const ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream")
-const DataOutputStream = Java.type("java.io.DataOutputStream")
-const URLConnection = Java.type("java.net.URLConnection")
-const Files = Java.type("java.nio.file.Files")
-const URI = Java.type("java.net.URI")
-
 /**
  * - Opens a java HttpsURLConnection with the SSL factory that handles https
  * @param {string} url The url to open the connection with
  * @returns {HttpsURLConnection} HttpsURLConnection
  */
-export const getConnection = (url, userAgent = "Mozilla/5.0 (ChatTriggers)") => {
+export const getConnection = (url, userAgent = "Mozilla/5.0 (ZJS)") => {
     const connection = new URI(url).toURL().openConnection()
     connection.setRequestProperty("User-Agent", userAgent)
     connection.connectTimeout = 3000
@@ -55,7 +44,7 @@ const makeMultiPartBody = (obj, boundary) => {
         }
 
         /** @type {JavaTFile} */
-        let file = new (java.io.File)(v.file)
+        let file = new JavaFile(v.file)
         let fileName = file.getName()
         let byteArray = Files.readAllBytes(file.toPath())
         let mimeType = URLConnection.guessContentTypeFromName(v.file)
@@ -92,7 +81,7 @@ const handlePost = (connection, opts) => {
     }
 
     if ("multipart" in opts) {
-        const boundary = java.util.UUID.randomUUID().toString()
+        const boundary = UUID.randomUUID().toString()
         const body = makeMultiPartBody(opts.multipart, boundary)
 
         connection.setRequestProperty("Content-Type", `multipart/form-data; boundary=${boundary}`)
