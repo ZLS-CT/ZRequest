@@ -160,7 +160,7 @@ export const request = (opts, resolve, reject) => {
             const responseHeaders = {}
             const keys = headerField.keySet().toArray()
             for (let i = 0; i < keys.length; i++) {
-                const key = keys[i]
+                let key = keys[i]
                 if (key != null) {
                     responseHeaders[key.toLowerCase()] = headerField.get(key).get(0)
                 }
